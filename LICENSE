@@ -1,0 +1,8 @@
+DeskMate — licence to be chosen by Shahid before public release.
+
+Placeholder only: no licence is granted by this prototype repository yet.
+Before publishing (Microsoft Store / direct download), choose a licence
+(for example MIT for open source, or a proprietary EULA for a paid app)
+and replace this file. Third-party components keep their own licences:
+Tauri (MIT/Apache-2.0), Vite (MIT), and the Tauri plugins used here.
+No Azan audio is bundled; add only recordings you have rights to use.

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeskMate</title>
+  <link rel="icon" type="image/svg+xml" href="/src/logo.svg" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand"><img src="/src/logo.svg" alt="" /><div><strong>DeskMate</strong><span>Windows companion</span></div></div>
+      <nav id="nav" aria-label="Sections"></nav>
+      <div class="side-foot">
+        <div class="mini-card"><span>Next prayer</span><strong id="sidePrayer">—</strong><small id="sideCountdown"></small></div>
+        <button class="btn ghost" id="themeBtn" type="button">🌙 Dark mode</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><h1 id="pageTitle">Home</h1><p id="pageSub">Your PC, calm and organised.</p></div>
+        <div class="top-meta">
+          <div><span id="clock">--:--</span><small id="dateLine"></small></div>
+          <div class="pill" id="topPrayer">Prayer —</div>
+          <div class="pill" id="topReminder">No reminder</div>
+        </div>
+      </header>
+
+      <div id="banner" class="banner" hidden></div>
+
+      <!-- HOME -->
+      <section class="page active" data-page="home">
+        <div class="hero card">
+          <div><h2>Assalamu alaikum, Shahid 👋</h2><p>Focus, prayer, reminders, eye care and files — one small app that lives in your tray.</p>
+          <div class="row"><button class="btn primary" data-go="focus">Start focus</button><button class="btn" data-go="prayer">Prayer &amp; Azan</button><button class="btn" data-go="sync">Cloud sync</button></div></div>
+          <img src="/src/logo.svg" class="hero-logo" alt="DeskMate logo" />
+        </div>
+        <div class="grid3">
+          <article class="card"><h3>🕌 Next prayer</h3><p class="big" id="homePrayer">—</p><p id="homePrayerSub" class="muted"></p><button class="btn small" data-go="prayer">Open prayer</button></article>
+          <article class="card"><h3>⏰ Next reminder</h3><p class="big" id="homeReminder">None</p><p class="muted" id="homeReminderSub">Add one in Scheduler.</p><button class="btn small" data-go="scheduler">Scheduler</button></article>
+          <article class="card"><h3>🎯 Focus today</h3><p class="big" id="homeFocus">0 min</p><p class="muted">Sessions completed: <span id="homeSessions">0</span></p><button class="btn small" data-go="focus">Focus timer</button></article>
+        </div>
+        <div class="grid2">
+          <article class="card"><h3>Today at a glance</h3><ul id="todayList" class="list"></ul></article>
+          <article class="card"><h3>Windows Phase 1</h3><ul class="list">
+            <li>✅ Tray icon, close-to-tray, start with Windows</li>
+            <li>✅ Windows notifications for Azan / reminders / breaks</li>
+            <li>🟡 Cloud sync UI + selection ready; silent watcher is Phase 2</li>
+            <li>🟡 OneDrive auto-upload is Phase 2 (Microsoft sign-in)</li></ul></article>
+        </div>
+      </section>
+
+      <!-- FOCUS -->
+      <section class="page" data-page="focus">
+        <div class="grid2">
+          <article class="card center"><h3>Focus timer</h3><div class="timer" id="focusTime">25:00</div>
+            <div class="row center-row"><button class="btn primary" id="focusToggle">Start</button><button class="btn" id="focusReset">Reset</button>
+            <select id="focusPreset" aria-label="Focus length"><option value="15">15 min</option><option value="25" selected>25 min</option><option value="45">45 min</option><option value="60">60 min</option></select></div>
+            <p class="muted">Keep DeskMate in the tray — timer and breaks keep running while the window is hidden.</p></article>
+          <article class="card"><h3>👀 Break &amp; eye-care guardian</h3>
+            <label class="check"><input type="checkbox" id="eyeOn" checked /> 20-20-20 eye breaks (every 20 min, look 20 ft away, 20 sec)</label>
+            <label class="check"><input type="checkbox" id="waterOn" checked /> Water reminder (every 45 min)</label>
+            <label class="check"><input type="checkbox" id="stretchOn" checked /> Stretch reminder (every 60 min)</label>
+            <div class="row"><button class="btn" id="eyeNow">Eye break now</button><button class="btn ghost" id="breakReset">Reset break timers</button></div>
+            <p class="muted" id="breakNext"></p></article>
+        </div>
+      </section>
+
+      <!-- TASKS / NOTES / CLIPBOARD -->
+      <section class="page" data-page="tasks">
+        <div class="grid3">
+          <article class="card"><h3>✅ To-Do</h3><form id="todoForm" class="inline"><input id="todoInput" placeholder="Add a task…" required /><button class="btn primary">Add</button></form><ul id="todoList" class="list"></ul></article>
+          <article class="card"><h3>📝 Notes</h3><form id="noteForm"><input id="noteTitle" placeholder="Title" /><textarea id="noteBody" rows="4" placeholder="Write a note…"></textarea><button class="btn primary">Save note</button></form><ul id="noteList" class="list"></ul></article>
+          <article class="card"><h3>📋 Clipboard snippets</h3><form id="snipForm"><input id="snipTitle" placeholder="Label" /><textarea id="snipBody" rows="3" placeholder="Text to reuse…"></textarea><button class="btn primary">Save snippet</button></form><ul id="snipList" class="list"></ul></article>
+        </div>
+      </section>
+
+      <!-- PASSWORD -->
+      <section class="page" data-page="password">
+        <div class="grid2">
+          <article class="card"><h3>🔐 Password generator</h3>
+            <label>Length <input type="number" id="pwLen" value="16" min="8" max="64" /></label>
+            <label class="check"><input type="checkbox" id="pwSymbols" checked /> Symbols</label>
+            <div class="row"><button class="btn primary" id="pwGen">Generate</button><button class="btn" id="pwCopy">Copy</button></div>
+            <code id="pwOut" class="code"></code></article>
+          <article class="card"><h3>Strength check</h3><input id="pwCheck" type="password" placeholder="Type a password to check (never saved)" autocomplete="off" />
+            <div class="meter"><div id="pwMeter"></div></div><p id="pwStrength" class="muted">—</p></article>
+        </div>
+      </section>
+
+      <!-- SCHEDULER -->
+      <section class="page" data-page="scheduler">
+        <div class="grid2">
+          <article class="card"><h3>⏰ New reminder</h3><form id="remForm">
+            <input id="remTitle" placeholder="Reminder title" required />
+            <label>When <input type="datetime-local" id="remWhen" required /></label>
+            <label>Repeat <select id="remRepeat"><option value="once">Once</option><option value="daily">Daily</option><option value="weekdays">Weekdays</option><option value="weekly">Weekly</option></select></label>
+            <button class="btn primary">Add reminder</button></form></article>
+          <article class="card"><h3>Upcoming</h3><ul id="remList" class="list"></ul></article>
+        </div>
+      </section>
+
+      <!-- PRAYER -->
+      <section class="page" data-page="prayer">
+        <div class="grid2">
+          <article class="card"><h3>🕌 Prayer times</h3><p class="muted" id="hijriLine"></p><div id="prayerTable"></div>
+            <p class="big" id="nextPrayerLine">—</p>
+            <div class="row"><button class="btn primary" id="azanTest">▶ Test Azan</button><button class="btn" id="azanStop">Stop</button>
+            <label class="file-btn">Upload my Azan MP3<input type="file" id="azanUpload" accept="audio/*" hidden /></label></div>
+            <label class="check"><input type="checkbox" id="azanOn" checked /> Play Azan at prayer time (while DeskMate runs in tray)</label>
+            <label>Remind me before (minutes) <input type="number" id="azanEarly" value="5" min="0" max="60" /></label>
+            <p class="muted">No Azan recording is bundled in this prototype. Test plays a gentle tone; upload a recording you have rights to use, or add a licensed file in Phase 2.</p></article>
+          <article class="card"><h3>📍 Region &amp; calculation</h3>
+            <div class="row"><button class="btn primary" id="gpsBtn">Use my GPS location</button><span class="muted" id="locSource"></span></div>
+            <label>City <select id="citySelect"></select></label>
+            <div class="grid2 tight"><label>Latitude <input type="number" step="any" id="latInput" /></label><label>Longitude <input type="number" step="any" id="lonInput" /></label></div>
+            <label>UTC offset (hours) <input type="number" step="0.25" id="tzInput" /></label>
+            <label>Method <select id="methodSelect">
+              <option value="karachi">Karachi (18° / 18°)</option><option value="mwl">Muslim World League (18° / 17°)</option>
+              <option value="isna">ISNA (15° / 15°)</option><option value="makkah">Umm al-Qura, Makkah (18.5° / +90 min)</option>
+              <option value="egypt">Egyptian (19.5° / 17.5°)</option><option value="dubai">Dubai (18.2° / 18.2°)</option></select></label>
+            <label>Asr <select id="asrSelect"><option value="2">Hanafi</option><option value="1">Standard (Shafi)</option></select></label>
+            <button class="btn" id="locSave">Save location &amp; recalculate</button>
+            <p class="muted">Manual city/coordinates always override GPS until you tap GPS again. Windows location permission is asked by the OS.</p></article>
+        </div>
+        <div class="grid2">
+          <article class="card center"><h3>🧭 Qibla compass</h3><div class="compass"><div id="qiblaNeedle">➤</div><span class="n">N</span></div>
+            <p class="big" id="qiblaLine">—</p><p class="muted" id="qiblaSub"></p>
+            <button class="btn" id="compassBtn">Enable live heading (if device has sensor)</button></article>
+          <article class="card"><h3>🕌 Jumu'ah reminder</h3><p class="big" id="jumuahLine">—</p>
+            <label>Masjid Jumu'ah time (optional) <input type="time" id="jumuahTime" /></label>
+            <label>Remind before (minutes) <input type="number" id="jumuahEarly" value="45" min="0" max="240" /></label>
+            <label class="check"><input type="checkbox" id="jumuahThu" checked /> Thursday evening prep nudge</label>
+            <h4>Friday checklist</h4><ul class="list" id="jumuahCheck"></ul></article>
+        </div>
+      </section>
+
+      <!-- TOOLBOX -->
+      <section class="page" data-page="toolbox">
+        <div class="grid3">
+          <article class="card"><h3>🖼️ Image shrink / convert</h3><input type="file" id="imgInput" accept="image/*" />
+            <label>Max width <input type="number" id="imgWidth" value="1280" min="64" /></label>
+            <label>Format <select id="imgFormat"><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+            <button class="btn primary" id="imgConvert">Convert &amp; download</button><p class="muted" id="imgInfo"></p></article>
+          <article class="card"><h3>📄 Text → PDF / PDF check</h3><textarea id="pdfText" rows="6" placeholder="Text for a simple PDF…"></textarea>
+            <button class="btn primary" id="pdfMake">Make PDF</button>
+            <label class="file-btn">Check a PDF<input type="file" id="pdfInput" accept="application/pdf" hidden /></label><p class="muted" id="pdfInfo"></p></article>
+          <article class="card"><h3>🔁 Units &amp; text tidy</h3>
+            <div class="row"><input type="number" id="unitVal" value="1" /><select id="unitKind"><option value="km-mi">km → miles</option><option value="mi-km">miles → km</option><option value="kg-lb">kg → lb</option><option value="c-f">°C → °F</option><option value="mb-gb">MB → GB</option></select></div>
+            <p class="big" id="unitOut">—</p><textarea id="tidyText" rows="4" placeholder="Paste messy text…"></textarea>
+            <button class="btn" id="tidyBtn">Tidy text</button></article>
+        </div>
+      </section>
+
+      <!-- SYNC -->
+      <section class="page" data-page="sync">
+        <div class="card"><h3>☁️ Cloud Sync Center</h3>
+          <p class="muted">Phase 1: choose provider, multiple folders/files and destination, and queue sync jobs honestly. Phase 2 wires silent background watching + OneDrive Microsoft sign-in + Google Drive OAuth inside the Windows app. Nothing uploads from a selection you did not make.</p>
+          <form id="syncForm" class="sync-form">
+            <label>Provider <select id="syncProvider"><option>Google Drive</option><option>OneDrive</option></select></label>
+            <label>Destination folder <input id="syncDest" value="DeskMate" /></label>
+            <label class="check"><input type="checkbox" id="syncAuto" checked /> Auto-upload when files change (Phase 2 watcher)</label>
+            <label>Conflict <select id="syncConflict"><option>Keep both</option><option>Replace</option><option>Skip</option></select></label>
+            <div class="row">
+              <button class="btn" type="button" id="pickFolder">📁 Add a folder</button>
+              <button class="btn" type="button" id="pickFiles">📄 Add files</button>
+              <button class="btn primary" type="submit">Create sync job</button>
+            </div>
+            <input type="file" id="syncFileInput" multiple hidden />
+            <input type="file" id="syncFolderInput" webkitdirectory hidden />
+            <p class="muted" id="syncSelection">No folder/files selected yet.</p>
+          </form>
+          <div id="syncJobs"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" data-page="settings">
+        <div class="grid2">
+          <article class="card"><h3>⚙️ Windows behaviour</h3>
+            <label class="check"><input type="checkbox" id="closeTray" checked /> Close button minimises to tray (keep Azan/reminders running)</label>
+            <label class="check"><input type="checkbox" id="autostart" /> Start DeskMate with Windows</label>
+            <label class="check"><input type="checkbox" id="notifyOn" checked /> Windows notifications</label>
+            <div class="row"><button class="btn" id="notifyTest">Test notification</button><button class="btn ghost" id="openDataNote">Where is my data?</button></div>
+            <p class="muted" id="settingsMsg"></p></article>
+          <article class="card"><h3>About DeskMate Phase 1</h3><ul class="list">
+            <li>Version 0.1.0 — Tauri prototype</li><li>Data stays on this PC unless you enable cloud sync</li>
+            <li>See README.md to build the .exe / MSI / NSIS installer</li>
+            <li>See PRIVACY.md for location, files and notifications</li></ul></article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="modal" class="modal" hidden><div class="modal-box card"><h3 id="modalTitle"></h3><p id="modalBody"></p><button class="btn primary" id="modalClose">Done</button></div></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
